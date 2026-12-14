@@ -10,11 +10,11 @@ Vault de rendimiento simulado en **Stellar testnet (Soroban)**, un contrato que 
 
 | Contrato | Dirección |
 |---|---|
-| Vault (`contracts/vault`) | [`CD2A7XNMGZ6UZ4AQBB7WLO4Y3NMOXQCTKDJOM6ECIBQDIHQOE7WLOLPD`](https://stellar.expert/explorer/testnet/contract/CD2A7XNMGZ6UZ4AQBB7WLO4Y3NMOXQCTKDJOM6ECIBQDIHQOE7WLOLPD) |
-| Investor (`contracts/investor`) | [`CDSGWPB2C7G3A5RHLXFPVAJW5Y7FF2WCRRVCX22UWO4HZJYETBCM73CL`](https://stellar.expert/explorer/testnet/contract/CDSGWPB2C7G3A5RHLXFPVAJW5Y7FF2WCRRVCX22UWO4HZJYETBCM73CL) |
+| Vault (`contracts/vault`) | [`CDXWT2MGSQTJFFYUU6J7CWCQ2ZDCQQSSSUDHQ7T52AVG7E7BYOUY55NU`](https://stellar.expert/explorer/testnet/contract/CDXWT2MGSQTJFFYUU6J7CWCQ2ZDCQQSSSUDHQ7T52AVG7E7BYOUY55NU) |
+| Investor (`contracts/investor`) | [`CCBX3SSVURSQ256Q2J5AARKP2QN7A7BGSYFU2PQDBNDYUEP6IN45O32D`](https://stellar.expert/explorer/testnet/contract/CCBX3SSVURSQ256Q2J5AARKP2QN7A7BGSYFU2PQDBNDYUEP6IN45O32D) |
 | Token: XLM nativo (SAC) | `CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC` |
 
-También están en [`deployments.testnet.json`](deployments.testnet.json).
+Admin del vault: `GCEEJRQKKLIR2H6367QOA2CICMMET4VCLVI54UD2D5DB2UAX4XWLTGML`. También están en [`deployments.testnet.json`](deployments.testnet.json).
 
 ## Qué hace cada parte
 
