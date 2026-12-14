@@ -1,6 +1,11 @@
 # Toonice Voult
 
-Vault de rendimiento simulado en **Stellar testnet (Soroban)**, un contrato que invierte en él y un dashboard para invertir y ver cómo crece tu posición.
+[![Tests](https://github.com/ceshez/Composabilidad-y-DeFi/actions/workflows/tests.yml/badge.svg)](https://github.com/ceshez/Composabilidad-y-DeFi/actions/workflows/tests.yml)
+[![GitHub Pages](https://github.com/ceshez/Composabilidad-y-DeFi/actions/workflows/pages.yml/badge.svg)](https://github.com/ceshez/Composabilidad-y-DeFi/actions/workflows/pages.yml)
+
+Vault de rendimiento simulado en **Stellar testnet (Soroban)**, un contrato que invierte en él y un dashboard para invertir y ver cómo crece tu posición. Lo cuida **Toni, el perezoso**, que se sube al cubo de hielo y te va contando cómo va tu plata. Pura vida. 🦥
+
+**App en vivo:** https://ceshez.github.io/Composabilidad-y-DeFi/
 
 - Depositás XLM en el vault y recibís **shares**.
 - El admin corre **`accrue(monto)`**: mete XLM en el vault sin crear shares nuevas, así que **cada share vale más**.
@@ -40,7 +45,12 @@ Importa el vault con **`contractimport!`** (desde su `.wasm`) y lo llama siempre
 - `position(user, vault) -> Position { shares, price_per_share, value, apy_bps }` → `try_shares_of`, `try_price_per_share`, `try_apy_bps`
 
 ### `frontend`
-Dashboard en React + Vite. Se conecta con **Freighter**, permite **invertir** y retirar a través del contrato investor y muestra **tu posición, el precio por share y el APY estimado**. La página *Rendimiento* corre `accrue` si la cuenta conectada es la admin.
+Dashboard en React + Vite con Toni, el perezoso, como mascota. Se conecta con **Freighter**, permite **invertir** y retirar a través del contrato investor y muestra **tu posición, el precio por share y el APY estimado**. La página *Rendimiento* corre `accrue` si la cuenta conectada es la admin.
+
+## CI/CD
+
+- **[`tests.yml`](.github/workflows/tests.yml):** en cada push y pull request compila el vault a wasm, corre `cargo test` (vault + investor, incluidos los casos que fallan) y compila el frontend con chequeo de tipos.
+- **[`pages.yml`](.github/workflows/pages.yml):** en cada push a `main` compila el frontend y lo publica en GitHub Pages.
 
 ## Cómo correrlo
 

@@ -136,6 +136,28 @@ nav { display: grid; gap: 4px; }
 .hero-cube { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
 .ice-cube { flex: none; width: 190px; filter: drop-shadow(0 18px 30px rgba(15, 36, 64, .25)); transform: rotate(-6deg); }
 .ice-fill { transition: y .9s cubic-bezier(.2,.8,.2,1), d .9s cubic-bezier(.2,.8,.2,1); }
+.hero-side { display: grid; gap: 14px; justify-items: start; max-width: 230px; }
+.hero .bubble {
+  position: relative;
+  padding: 12px 14px;
+  border-radius: 16px 16px 16px 4px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 500;
+  box-shadow: 0 8px 20px rgba(15, 36, 64, .18);
+}
+.bubble::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  bottom: 8px;
+  border: 7px solid transparent;
+  border-right-color: #fff;
+  border-left: 0;
+}
+.sloth { transform-origin: 110px 40px; transform-box: view-box; }
 .hero-price { display: grid; gap: 2px; }
 .hero-price-value { font: 800 clamp(40px, 5vw, 64px)/0.95 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
 .hero-price-label { color: #dbeafe; font-size: 15px; }
@@ -184,6 +206,8 @@ nav { display: grid; gap: 4px; }
 .vault-row dt { color: var(--muted); font-size: 13px; }
 .vault-row dd { margin: 0; font: 700 18px/1.2 var(--display); font-variant-numeric: tabular-nums; }
 .contracts { color: var(--muted); font-size: 14px; }
+.made-in { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+.flag { width: 22px; height: 13px; border-radius: 2px; }
 
 /* ---------- Vault y admin ---------- */
 .page-head { display: grid; gap: 6px; max-width: 70ch; }
@@ -261,7 +285,7 @@ nav { display: grid; gap: 4px; }
   .sidebar { position: static; height: auto; flex-direction: column; gap: 16px; border-right: 0; border-bottom: 1px solid var(--line); }
   nav { grid-auto-flow: column; }
   .hero { grid-template-columns: 1fr; padding: 28px; }
-  .hero-cube { justify-content: flex-start; }
+  .hero-cube { justify-content: flex-start; flex-wrap: wrap; }
   .ice-cube { width: 140px; }
   .vault-grid { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr 1fr; }

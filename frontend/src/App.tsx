@@ -188,9 +188,12 @@ function Home({ stats, position, viewer, goVault }: {
         </div>
         <div className="hero-cube">
           <IceCube price={price} />
-          <div className="hero-price">
-            <span className="hero-price-value">{fmt(price, 4)}</span>
-            <span className="hero-price-label">XLM por share</span>
+          <div className="hero-side">
+            <p className="bubble">{toniSays(viewer, position, price)}</p>
+            <div className="hero-price">
+              <span className="hero-price-value">{fmt(price, 4)}</span>
+              <span className="hero-price-label">XLM por share</span>
+            </div>
           </div>
         </div>
       </section>
@@ -227,9 +230,25 @@ function Home({ stats, position, viewer, goVault }: {
           {" y "}
           <a href={explorer(INVESTOR_ID)} target="_blank" rel="noreferrer">investor {short(INVESTOR_ID)}</a>
         </p>
+        <p className="made-in">
+          Hecho con pura vida en Costa Rica
+          <svg className="flag" viewBox="0 0 30 18" aria-label="Bandera de Costa Rica" role="img">
+            <rect width="30" height="18" fill="#002b7f" />
+            <rect y="3" width="30" height="12" fill="#fff" />
+            <rect y="6" width="30" height="6" fill="#ce1126" />
+          </svg>
+        </p>
       </section>
     </>
   );
+}
+
+/** Lo que dice Toni según cómo va tu posición. */
+function toniSays(viewer: string | null, position: Position | null, price: bigint): string {
+  if (!viewer) return "¡Pura vida! Soy Toni. Conectá tu wallet y yo te cuido los XLM bien fríos.";
+  if (!position || position.shares === 0n) return "Diay, ¿y si metemos unos XLM al hielo? Probá con 100.";
+  if (price > SCALE) return `¡Qué tuanis! Tu posición ya vale ${fmt(position.value)} XLM.`;
+  return "Tus XLM ya están en el hielo. Ahora toca esperar el próximo accrue, con calma.";
 }
 
 function Stat({ label, value, note }: { label: string; value: string; note: string }) {
@@ -283,7 +302,7 @@ function VaultView({ stats, position, balance, address, connect, run }: {
     if (mode === "invest") {
       await run(`Invirtiendo ${fmt(units)} XLM… confirmá en Freighter`, async () => {
         const shares = await invest(address, units);
-        return `Invertiste ${fmt(units)} XLM y recibiste ${fmt(shares)} shares.`;
+        return `¡Tuanis! Invertiste ${fmt(units)} XLM y recibiste ${fmt(shares)} shares.`;
       });
     } else {
       await run(`Retirando ${fmt(units)} shares… confirmá en Freighter`, async () => {
@@ -386,7 +405,7 @@ function AdminView({ stats, address, isAdmin, connect, run }: {
     setFormError(null);
     await run(`Corriendo accrue de ${fmt(units)} XLM… confirmá en Freighter`, async () => {
       const newPrice = await accrue(address, units);
-      return `Rendimiento agregado. El precio por share ahora es ${fmt(newPrice, 4)}.`;
+      return `¡Pura vida! El precio por share ahora es ${fmt(newPrice, 4)}.`;
     });
   }
 

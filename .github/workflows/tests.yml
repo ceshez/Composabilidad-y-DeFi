@@ -1,0 +1,49 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contratos:
+    name: Tests de los contratos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Instalar Rust con el target de Soroban
+        run: |
+          rustup toolchain install stable --profile minimal --target wasm32v1-none
+          rustup default stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      # El contrato investor importa el vault con contractimport!, así que
+      # primero hay que compilar vault.wasm.
+      - name: Compilar el vault a wasm
+        run: cargo build -p vault --target wasm32v1-none --release
+
+      - name: Correr los tests (vault + investor, incluye los casos que fallan)
+        run: cargo test
+
+  frontend:
+    name: Compilar el frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Revisar tipos y compilar
+        run: npm run build
